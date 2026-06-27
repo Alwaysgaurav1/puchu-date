@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Puchu 💖</title>
+    <!-- Google Fonts: Outfit for modern text, Dancing Script for premium romantic cursive -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Background Particles (Hearts) -->
+    <canvas id="canvas-hearts"></canvas>
+    
+    <!-- Heartfelt Background Classical Music (Chopin's Nocturne Op. 9 No. 2) -->
+    <audio id="bg-music" loop src="https://www.chosic.com/wp-content/uploads/2021/04/Chopin-Nocturne-op.9-No.2.mp3"></audio>
+
+    <div id="app-container">
+        <!-- STAGE 1: THE INTERACTIVE 3D ENVELOPE -->
+        <div id="stage-envelope" class="stage active">
+            <div class="envelope-container">
+                <div class="instruction-bubble">Tap the envelope to open 💌</div>
+                <div class="envelope-wrapper">
+                    <div class="envelope">
+                        <div class="envelope-front"></div>
+                        <div class="envelope-top"></div>
+                        <div class="letter">
+                            <div class="letter-text">
+                                <h3>For Puchu</h3>
+                                <p>A little question inside...</p>
+                                <span class="heart-seal">❤️</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 2: CARD WINDOW -->
+        <div id="stage-card" class="stage">
+            <div class="glass-card">
+                <!-- Screen Progress Indicator -->
+                <div class="progress-bar">
+                    <div class="progress" id="card-progress" style="width: 25%"></div>
+                </div>
+
+                <!-- SCREEN 1: INTRO & POLAROID PHOTO -->
+                <div class="card-screen active" id="screen-intro">
+                    <h1 class="cursive-title">My Dearest Puchu...</h1>
+                    <div class="polaroid-wrapper">
+                        <div class="polaroid">
+                            <img src="couple_illustration.jpg" alt="Us" class="polaroid-image">
+                            <div class="polaroid-caption">me and my world ✨</div>
+                        </div>
+                    </div>
+                    <p class="intro-text">
+                        From the moment you walked into my life, you've made every single day feel like a beautiful dream. You are my happy place, my laughter, and my favorite thought. I was thinking... maybe we could escape the world for a little while and make another magical memory together?
+                    </p>
+                    <button class="btn btn-primary btn-next" data-next="screen-planner">
+                        Yes? Tell me more! 💖
+                    </button>
+                </div>
+
+                <!-- SCREEN 2: DATE PLANNER -->
+                <div class="card-screen" id="screen-planner">
+                    <h2 class="section-title">What would our perfect day look like?</h2>
+                    <p class="subtitle">Select the things you'd love to do (pick as many as you like!):</p>
+                    
+                    <div class="planner-options">
+                        <label class="option-card">
+                            <input type="checkbox" name="activity" value="☕ Coffee & Sweet Treats" checked>
+                            <div class="option-content">
+                                <span class="emoji">☕</span>
+                                <div class="option-details">
+                                    <h3>Coffee & Desserts</h3>
+                                    <p>Warm cups, sweet pastries, and sweet talks</p>
+                                </div>
+                                <span class="custom-checkbox"></span>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="checkbox" name="activity" value="🎬 Cozy Movie Marathon" checked>
+                            <div class="option-content">
+                                <span class="emoji">🎬</span>
+                                <div class="option-details">
+                                    <h3>Cozy Movie Night</h3>
+                                    <p>Snuggled up watching our favorite movies</p>
+                                </div>
+                                <span class="custom-checkbox"></span>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="checkbox" name="activity" value="🌅 Sunset Walk">
+                            <div class="option-content">
+                                <span class="emoji">🌅</span>
+                                <div class="option-details">
+                                    <h3>Sunset Walk</h3>
+                                    <p>Holding hands and wandering till twilight</p>
+                                </div>
+                                <span class="custom-checkbox"></span>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="checkbox" name="activity" value="🍝 Romantic Candlelit Dinner">
+                            <div class="option-content">
+                                <span class="emoji">🍝</span>
+                                <div class="option-details">
+                                    <h3>Candlelit Dinner</h3>
+                                    <p>Delicious food and quiet candlelight magic</p>
+                                </div>
+                                <span class="custom-checkbox"></span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <button class="btn btn-primary btn-next" data-next="screen-time">
+                        Tell me when you are free... 💖
+                    </button>
+                </div>
+
+                <!-- SCREEN 3: TIME SELECTOR (NEW) -->
+                <div class="card-screen" id="screen-time">
+                    <h2 class="section-title">When should we escape?</h2>
+                    <p class="subtitle">Pick the perfect timing for our date:</p>
+                    
+                    <div class="planner-options">
+                        <label class="option-card">
+                            <input type="radio" name="time-pref" value="🌅 Magical Sunset Hour" checked>
+                            <div class="option-content">
+                                <span class="emoji">🌅</span>
+                                <div class="option-details">
+                                    <h3>Golden Sunset Hour</h3>
+                                    <p>When the sky turns pink and gold, just like your smile</p>
+                                </div>
+                                <span class="custom-radio"></span>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="time-pref" value="🌙 Under the Starlit Sky">
+                            <div class="option-content">
+                                <span class="emoji">🌙</span>
+                                <div class="option-details">
+                                    <h3>Dinner Under the Stars</h3>
+                                    <p>Cozy night vibes, soft lights, and quiet moments</p>
+                                </div>
+                                <span class="custom-radio"></span>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="time-pref" value="☀️ Cozy Afternoon Glow">
+                            <div class="option-content">
+                                <span class="emoji">☀️</span>
+                                <div class="option-details">
+                                    <h3>Sunny Afternoon</h3>
+                                    <p>Cozy coffee, warm sun, and lots of laughs</p>
+                                </div>
+                                <span class="custom-radio"></span>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="time-pref" value="💖 Whenever, as long as it's with you!">
+                            <div class="option-content">
+                                <span class="emoji">💖</span>
+                                <div class="option-details">
+                                    <h3>All Yours</h3>
+                                    <p>Any day, any time—as long as I get to be with you</p>
+                                </div>
+                                <span class="custom-radio"></span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <button class="btn btn-primary btn-next" data-next="screen-ask">
+                        I'm ready! 🥺💖
+                    </button>
+                </div>
+
+                <!-- SCREEN 4: THE PROPOSAL QUESTION -->
+                <div class="card-screen" id="screen-ask">
+                    <div class="sparkles-container">✨ 💖 ✨</div>
+                    <h2 class="proposal-title">Puchu...</h2>
+                    <h1 class="cursive-question">Will you go on a date with me?</h1>
+                    <p class="proposal-subtext">No is not an option (my heart has already decided) 😉</p>
+                    
+                    <div class="proposal-message-box" id="proposal-message">
+                        Every single day is better when I'm with you. 🥺
+                    </div>
+
+                    <div class="btn-group">
+                        <button id="btn-yes" class="btn btn-celebrate">YES! 😍</button>
+                        <button id="btn-no" class="btn btn-danger">No 😢</button>
+                    </div>
+                </div>
+
+                <!-- SCREEN 5: CELEBRATION -->
+                <div class="card-screen" id="screen-celebrate">
+                    <canvas id="canvas-confetti"></canvas>
+                    <div class="celebration-header">
+                        <span class="pulse-heart">💖</span>
+                        <h1 class="cursive-title animate-glow">YAY! She Said YES!</h1>
+                    </div>
+                    
+                    <div class="celebration-card">
+                        <h3>Our Planned Date:</h3>
+                        <ul id="selected-activities-list">
+                            <!-- Populated dynamically via JS -->
+                        </ul>
+                        <div class="celebration-time-pref">
+                            <h4>⏰ Preferred Timing:</h4>
+                            <p id="chosen-time"><!-- Populated dynamically via JS --></p>
+                        </div>
+                        <p class="final-note">Let me know when you are free! My heart is officially yours forever. 🥰</p>
+                    </div>
+
+                    <button id="btn-whatsapp" class="btn btn-whatsapp">
+                        <svg class="whatsapp-icon" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.982L2 22l5.233-1.371a9.92 9.92 0 0 0 4.779 1.223h.005c5.505 0 9.99-4.478 9.99-9.984a9.98 9.98 0 0 0-9.995-9.868zm6.59 14.184c-.27.76-1.57 1.48-2.18 1.54-.58.06-1.32.1-3.9-1.01-3.3-1.42-5.43-4.8-5.59-5.02-.17-.22-1.3-1.74-1.3-3.32a3.52 3.52 0 0 1 1.07-2.61c.25-.26.54-.32.73-.32h.5c.16 0 .37-.06.57.42.21.5.73 1.78.8 1.92.06.15.1.32.01.51-.1.19-.2.32-.38.54-.18.22-.38.45-.55.6-.19.17-.4.36-.17.75.22.39.99 1.63 2.13 2.64 1.47 1.3 2.7 1.7 3.08 1.89.38.19.6.16.82-.1.22-.25.96-1.12 1.22-1.51.27-.38.54-.32.9-.19.38.13 2.38 1.12 2.79 1.33.4.2.67.3.77.47.1.18.1.99-.17 1.75z"/>
+                        </svg>
+                        Send response to Gaurav 💬
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
